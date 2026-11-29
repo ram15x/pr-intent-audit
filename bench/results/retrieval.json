@@ -4,13 +4,13 @@
  "variants": {
   "lexical (IDF overlap)": {
    "hit@1": {
-    "value": 0.54,
+    "value": 0.532,
     "ci": [
-     0.45,
-     0.63
+     0.44,
+     0.62
     ],
     "n": 124,
-    "recall": 0.33,
+    "recall": 0.326,
     "random_baseline": 0.167
    },
    "hit@1_big_prs": {
@@ -358,13 +358,13 @@
   },
   "lexical + named identifiers/paths": {
    "hit@1": {
-    "value": 0.605,
+    "value": 0.597,
     "ci": [
-     0.52,
-     0.69
+     0.51,
+     0.68
     ],
     "n": 124,
-    "recall": 0.372,
+    "recall": 0.368,
     "random_baseline": 0.167
    },
    "hit@1_big_prs": {
@@ -403,6 +403,124 @@
     ],
     "n": 124,
     "recall": 0.769,
+    "random_baseline": 0.58
+   },
+   "hit@5_big_prs": {
+    "value": 0.77,
+    "ci": [
+     0.65,
+     0.86
+    ],
+    "n": 61,
+    "random_baseline": 0.219
+   }
+  },
+  "CodeBERT cross-encoder (ours)": {
+   "hit@1": {
+    "value": 0.484,
+    "ci": [
+     0.4,
+     0.57
+    ],
+    "n": 124,
+    "recall": 0.315,
+    "random_baseline": 0.167
+   },
+   "hit@1_big_prs": {
+    "value": 0.377,
+    "ci": [
+     0.27,
+     0.5
+    ],
+    "n": 61,
+    "random_baseline": 0.049
+   },
+   "hit@3": {
+    "value": 0.677,
+    "ci": [
+     0.59,
+     0.75
+    ],
+    "n": 124,
+    "recall": 0.532,
+    "random_baseline": 0.435
+   },
+   "hit@3_big_prs": {
+    "value": 0.492,
+    "ci": [
+     0.37,
+     0.61
+    ],
+    "n": 61,
+    "random_baseline": 0.138
+   },
+   "hit@5": {
+    "value": 0.839,
+    "ci": [
+     0.76,
+     0.89
+    ],
+    "n": 124,
+    "recall": 0.69,
+    "random_baseline": 0.58
+   },
+   "hit@5_big_prs": {
+    "value": 0.689,
+    "ci": [
+     0.56,
+     0.79
+    ],
+    "n": 61,
+    "random_baseline": 0.219
+   }
+  },
+  "fusion CodeBERT+lexical": {
+   "hit@1": {
+    "value": 0.508,
+    "ci": [
+     0.42,
+     0.59
+    ],
+    "n": 124,
+    "recall": 0.322,
+    "random_baseline": 0.167
+   },
+   "hit@1_big_prs": {
+    "value": 0.41,
+    "ci": [
+     0.3,
+     0.54
+    ],
+    "n": 61,
+    "random_baseline": 0.049
+   },
+   "hit@3": {
+    "value": 0.774,
+    "ci": [
+     0.69,
+     0.84
+    ],
+    "n": 124,
+    "recall": 0.601,
+    "random_baseline": 0.435
+   },
+   "hit@3_big_prs": {
+    "value": 0.639,
+    "ci": [
+     0.51,
+     0.75
+    ],
+    "n": 61,
+    "random_baseline": 0.138
+   },
+   "hit@5": {
+    "value": 0.887,
+    "ci": [
+     0.82,
+     0.93
+    ],
+    "n": 124,
+    "recall": 0.746,
     "random_baseline": 0.58
    },
    "hit@5_big_prs": {

@@ -293,3 +293,26 @@ Offline retrieval check on the 58 gold-done requirements (cache replay, no quota
 so the judge is stricter than the label or the label is lenient (cannot tell without owner review); judged unclear: 6 of 6 had it (verifier downgrades).
 Read: on big PRs the pipeline is very cautious (no false done) but under-claims; recall on true done is about half. 67.7K Groq tokens (rest cached).
 This table is not comparable with the older 4-PR large rows. Next: `--escalate` on the large set, and owner review of the 19 done-vs-partial disagreements.
+
+## (ad) "done" rule and final pass
+Owner left the strict-vs-loose "done" rule to the assistant. Decision: do NOT relabel the gold sets. The labels were drafted before the
+results were seen and relabelling afterwards would let the benchmark drift toward the pipeline. The label rule is stated in the README as
+single-annotator and unreviewed; owner review (bench/gold/REVIEW_LOCAL.md) remains the way to change labels. README refreshed (added-lines
+evidence, 67 tests, large-PR limits, not-measured list); the HTML report no longer says "minus a small penalty"; screenshots flagged stale.
+
+## (ae) Retrieval table with CodeBERT rows restored (retrieval only, no quota; 124 requirements, large n=61)
+CodeBERT cross-encoder: hit@1 0.48, hit@3 0.68, hit@5 0.84 [0.76, 0.89], big-PR hit@5 0.69. Lexical: 0.53 / 0.81 / 0.88 [0.81, 0.93], big 0.77.
+Fusion CodeBERT+lexical: hit@5 0.89 [0.82, 0.93], big 0.77, i.e. no gain over lexical alone on big PRs. Intervals overlap; the trained model has no
+demonstrated retrieval advantage over IDF word overlap, which is why lexical stays the default and the weights stay optional.
+
+## (af) CodeBERT hybrid recomputed under the added-lines-only rule (0 network calls, judge_errors 0)
+Precision 0.966, recall 0.824, abstained 5, faults no longer done 21/28 [0.57, 0.87], called missing 15/28 [0.36, 0.70], false alarms 1/19 --
+identical to the earlier published row, so the stricter evidence rule changed nothing for this retriever (it did for lexical: abstained 7 -> 9).
+Same-rule comparison with lexical (0.960 / 0.800, abstained 9, 18/24, 10/24, 3/16): CodeBERT's point estimates are modestly better, intervals overlap
+broadly (n=42, denominators differ). Retrieval-only (ae) says the opposite direction; together: no demonstrated difference. Lexical stays the default
+because it needs no model files. Remaining un-recomputed rows: no-retrieval `all` (free from cache: `python bench\eval_gold_llm.py all`).
+
+## (ag) No-retrieval ("judge sees all hunks") recomputed under the added-lines-only rule (0 network calls, judge_errors 0)
+Precision 0.964, recall 0.844, abstained 7 (was 9), faults no longer done 21/27 [0.59, 0.89], called missing 16/27 [0.41, 0.75], false alarms 2/18
+(earlier: 0.963 / 0.839, 9, 20/26, 16/26, 2/18). On the 14-PR set (mostly small PRs) showing the judge every hunk is as good as retrieval plus top-5,
+which matches the README: retrieval's value is cost and the free-tier token limit on large PRs, not accuracy. Every table row now uses the same verifier rule.

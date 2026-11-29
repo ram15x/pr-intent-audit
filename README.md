@@ -14,7 +14,7 @@ pr-audit run https://github.com/ztrange/veri/pull/2693 --out report.md
 ## What this is, and what it is not
 
 **The claim that holds:** every piece of evidence in a report is real diff text. A deterministic verifier checks that each
-cited hunk exists and each quoted line occurs in it; otherwise the verdict becomes `unclear`. A looser verifier rule was
+cited hunk exists and each quoted line is one of the lines the change *added* (unchanged context and removed lines cannot count as evidence); otherwise the verdict becomes `unclear`. A looser verifier rule was
 tested and rejected because more removed requirements slipped through (docs/DECISIONS.md, entry r).
 
 **Not shown, and the clean baseline run does not show it:** a naive whole-PR prompt (`bench/eval_naive.py`, one prompt, no retrieval,
@@ -33,9 +33,9 @@ precision (0.25 at the default threshold). Details are in the Benchmark and "Whe
 1. **Ingest** the PR through the GitHub API; PR and issue text is treated as untrusted data.
 2. **Split** the ask into requirements (rule-based; weak on free-form prose, see below).
 3. **Retrieve** candidate hunks per requirement. The default is IDF word overlap (no model files). A CodeBERT cross-encoder
-   we trained (`bench/train_relevance.py`) is optional and measured no better (see the retrieval table below).
+   we trained (`bench/train_relevance.py`) is optional: no better at retrieval (table below); end to end its point estimates are slightly better than lexical, but the intervals overlap.
 4. **Judge** each requirement on its top-5 hunks with an LLM (Gemini / Groq free tiers), JSON-only, temperature 0.
-5. **Verify** deterministically: every cited hunk must exist and every quoted line must appear in it. Otherwise the
+5. **Verify** deterministically: every cited hunk must exist and every quoted line must be an added line of it. Otherwise the
    verdict is downgraded to `unclear`. Evidence in the report is therefore real diff text.
 
 `--local` skips the judge and uses only our trained models. In hybrid mode the PR text is sent to the judge provider;
@@ -54,7 +54,7 @@ Faults: all hunks a requirement points at are removed; controls share no hunks w
 |---|---|---|---|---|---|---|---|---|
 | ours-only (trained models) | 0.917 | 0.943 | 4 | 3/32 | 0.03-0.24 | 0/32 | 1/26 | n/a |
 | hybrid: our top-5 hunks + LLM judge + our verifier | 0.966 | 0.824 | 5 | 21/28 | 0.57-0.87 | 15/28 | 1/19 | 0 |
-| hybrid ablation: judge sees all hunks (no retrieval) | 0.963 | 0.839 | 9 | 20/26 | 0.58-0.89 | 16/26 | 2/18 | 0 |
+| hybrid ablation: judge sees all hunks (no retrieval) | 0.964 | 0.844 | 7 | 21/27 | 0.59-0.89 | 16/27 | 2/18 | 0 |
 | hybrid ablation: no verifier | 0.97 | 0.821 | 0 | 19/31 | 0.44-0.76 | 15/31 | 1/26 | 0 |
 | hybrid ablation: lexical word-overlap retrieval instead of our CodeBERT retriever | 0.96 | 0.8 | 9 | 18/24 | 0.55-0.88 | 10/24 | 3/16 | 0 |
 | hybrid: lexical retrieval + `--escalate` (top-12 second pass) | 0.964 | 0.818 | 6 | 19/27 | 0.52-0.84 | 11/27 | 3/18 | 0 |
@@ -63,7 +63,7 @@ Faults: all hunks a requirement points at are removed; controls share no hunks w
 
 Caveats: faults are injected only where the baseline said 'done', so denominators differ per row;
 gold base rate of 'done' is 39/42 = 0.93, so precision must be read against 0.93; the gold set has no 'missing' labels, so every
-'missing' result comes from synthetic removals (omissions only); judge calls were mostly Groq gpt-oss-120b. Rows 'lexical', '--escalate' and '--context' were recomputed from cached judge answers under the added-lines-only verifier (the default since DECISIONS w); the first four rows (CodeBERT retriever, no-retrieval and no-verifier ablations) and the naive row come from earlier runs under the older any-line rule or no verifier, so compare them with care.
+'missing' result comes from synthetic removals (omissions only); judge calls were mostly Groq gpt-oss-120b. Rows 'lexical', '--escalate' and '--context' were recomputed from cached judge answers under the added-lines-only verifier (the default since DECISIONS w); the CodeBERT hybrid and no-retrieval rows were recomputed the same way (CodeBERT identical to its earlier numbers; no-retrieval moved slightly). Rows without a verifier (naive, no-verifier ablation) and the ours-only row (trained models, no LLM) do not depend on that rule, so every row is now on the same footing.
 
 ### Large PRs (4 PRs, 13 requirements; labels by Claude, NOT human-reviewed; tiny sample)
 
@@ -85,13 +85,15 @@ Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` req
 
 | retrieval | hit@1 | hit@3 | hit@5 (95% CI) | hit@5 on PRs with 10+ hunks |
 |---|---|---|---|---|
-| lexical (IDF overlap) | 0.54 | 0.806 | 0.879 [0.81, 0.93] | 0.77 |
+| lexical (IDF overlap) | 0.532 | 0.806 | 0.879 [0.81, 0.93] | 0.77 |
 | lexical, full hunk text | 0.556 | 0.839 | 0.863 [0.79, 0.91] | 0.721 |
 | bm25 | 0.589 | 0.774 | 0.815 [0.74, 0.87] | 0.639 |
 | bm25, full hunk text | 0.597 | 0.798 | 0.847 [0.77, 0.9] | 0.689 |
 | fusion lexical+bm25 | 0.556 | 0.806 | 0.871 [0.8, 0.92] | 0.754 |
 | bm25 + named identifiers/paths (full text) | 0.653 | 0.806 | 0.863 [0.79, 0.91] | 0.721 |
-| lexical + named identifiers/paths | 0.605 | 0.815 | 0.879 [0.81, 0.93] | 0.77 |
+| lexical + named identifiers/paths | 0.597 | 0.815 | 0.879 [0.81, 0.93] | 0.77 |
+| CodeBERT cross-encoder (ours) | 0.484 | 0.677 | 0.839 [0.76, 0.89] | 0.689 |
+| fusion CodeBERT+lexical | 0.508 | 0.774 | 0.887 [0.82, 0.93] | 0.77 |
 
 Random ranking would reach hit@5 = 0.58 overall (most gold PRs are small) and 0.219 on the large ones, so only the large-PR column discriminates, and with n=61 one requirement is 2 points. The large-PR labels were drafted by Claude and are not reviewed by the owner. CodeBERT rows appear only if the last run had torch; no gold PR was in the CodeBERT training set. Variants with identifier boosting use identifiers the requirement names verbatim (backticked names, paths, snake_case/camelCase; weights fixed before looking at results). Differences of a few points are within noise: treat the best variants as candidates, not established gains.
 <!-- RESULTS:END -->
@@ -100,6 +102,8 @@ Random ranking would reach hit@5 = 0.58 overall (most gold PRs are small) and 0.
 
 ![Score, breakdown and diff map](docs/report-overview.png)
 ![Evidence viewer: the exact diff lines behind a verdict](docs/report-evidence.png)
+
+*These two screenshots predate two changes: the scope-creep penalty was removed (unclaimed code is now listed as "unmapped changes" and never scored) and execution requirements are marked unclear. The current `docs/demo_report.html` reflects both.*
 
 `docs/demo_report.html` (open it in a browser) is a real audit of a public, MIT-licensed PR, built from saved judge
 responses, not a live run. The PR was chosen only because the saved responses cover all its requirements and its repo has
@@ -121,7 +125,7 @@ commits:
 pr-audit local prompt.txt --base main~3 --head HEAD --retrieval lexical --html report.html
 ```
 
-`--head ''` audits the uncommitted working tree against `--base`. It uses plain `git diff` (refs are validated; no shell)
+`--head ''` audits the uncommitted working tree against `--base`, including new untracked (non-ignored, text, under 200 KB) files such as modules an agent just created. It uses plain `git diff` (refs are validated; no shell)
 and the same retrieval, judge and verifier as a PR audit. Nothing leaves your machine except the hunks sent to the judge.
 
 ## Web app
@@ -134,7 +138,7 @@ Opens a local app (http://127.0.0.1:8765): paste a PR URL or pick local commits,
 
 - Standard library only; binds to 127.0.0.1; API calls need the session cookie and a local Host header, so other websites cannot drive your API keys. One audit at a time, to protect the free-tier quota.
 - Same pipeline as the CLI (`pipeline.py`): lexical retrieval, LLM judge, verifier. "Wider search" is the experimental `--escalate`; "Show unchanged context" is measured but not an established gain (higher recall, more false alarms; docs/DECISIONS.md y).
-- Checked by 56 Python tests (lifecycle, auth, one-at-a-time, local-repo run with a stub judge) and a headless-DOM UI smoke test (`node tests/ui/smoke.js`, needs `npm install jsdom`). The visual design has not been checked in a real browser by the author yet: if something looks off, open an issue.
+- Checked by 67 Python tests (whole suite) (lifecycle, auth, one-at-a-time, local-repo run with a stub judge) and a headless-DOM UI smoke test (`node tests/ui/smoke.js`, needs `npm install jsdom`). The author looked at the Example report, How it works, History and New audit screens in Chrome in the dark and light themes (layout fine); no live audit has been run through the UI yet, so if something looks off, open an issue.
 
 ## HTML report
 
@@ -156,7 +160,7 @@ step-by-step breakdown of how it was computed (done = 1, partial = 0.5, missing 
   flagging at the default threshold (0.5) gives precision 0.25 and recall 1.0; a stricter 0.2 gives 0.42 and 0.71
   (`bench/eval_creep.py`). With 7 positives and the threshold looked at on the same data, treat these as a rough
   guide: the flags are candidates for a human to look at, not findings.
-- **The gold set is tiny and single-annotator.** 14 PRs plus a large-PR set (9 PRs now labelled; the LLM tables above cover only the first 4; none of the large set is reviewed by the owner).
+- **The gold set is tiny and single-annotator.** 14 PRs plus a large-PR set (16 PRs, 66 requirements scored by the extended lexical run above; an older table covers the first 4; none of the large set is reviewed by the owner).
   Labels were drafted by Claude; the owner approved the 14-PR draft unchanged, and a later cross-check by Claude
   still found 5 wrong labels (docs/GOLD_CHANGES.md), which shows how weak "approved" is. The judge is also an LLM, so
   errors may be correlated. After the fixes the 14-PR set has no `missing` labels at all.
@@ -166,21 +170,30 @@ step-by-step breakdown of how it was computed (done = 1, partial = 0.5, missing 
 - **Fault injection undercounts.** Removing the hunks a label points at does not always remove the requirement
   (duplicate files, requirements satisfied elsewhere), so catch rates are likely underestimates by an unknown amount.
 - **Requirement splitting is weak.** Checklists work; prose and issue templates produce non-requirements. Measured on
-  the gold PRs by `bench/eval_splitter.py` (`bench/results/splitter.json`): about 4 in 5 outputs that gold covers are
-  real requirements after the noise rules (72 of 86 outputs), up from about 3 in 4 before. That score is in-sample (the rules,
+  the gold PRs by `bench/eval_splitter.py` (`bench/results/splitter.json`): about 7 in 8 outputs that gold covers are
+  real requirements after the noise rules (93 of 107 matched outputs, 0.87). That score is in-sample (the rules,
   including the later ones for definition-of-done templates, environment key/values and emoji "How to reproduce" headings,
   were written after reading those PRs), so expect worse on new PRs. Lists of "possible approaches" are flagged optional and a
   missing option is not counted as a gap.
 - **English, public repos only.** Non-English asks are mostly `unclear`. Judging used mostly Groq gpt-oss-120b because
   the Gemini free quota ran out repeatedly.
-- **Scope-creep detection is low precision** and has not been validated within a PR.
+- **Requirements about running something are not judged.** "Run pytest" or "CI must be green" cannot be proven from a diff, so they come back `unclear` ("needs execution or CI evidence"). The benchmark scripts call the judge directly and do not apply this rule.
+- **Big PRs are under-claimed.** On the 16-PR large set recall on true `done` is 0.48 [0.35, 0.61] with no false `done`: 7 of 8 "missing" calls were retrieval misses (right hunk not in the top 5), and the judge calls `partial` more often than the drafted labels do.
+
+## Not measured yet
+
+- `--escalate` on the large-PR set (the free-tier quota ran out; the code path is tested on the 14-PR set only).
+- Partial implementations: a 14-case run removed one of a requirement's hunks and only 3 of 14 verdicts changed, but the remaining hunks may still satisfy the requirement, so it says little either way.
+- Real coding-agent PRs with the original prompt as the ask (`docs/REAL_PR_COLLECTION.md` has the protocol).
+- Owner review of the gold labels (`bench/gold/REVIEW.md`, `bench/apply_review.py`); two independent annotators.
+- A live GitHub Action run; the CodeBERT retriever end to end under the current verifier rule.
 
 Design history and every negative result: `docs/DECISIONS.md`.
 
 ## GitHub Action (experimental)
 
 `action.yml` + `examples/pr-audit.yml` run the audit on each PR and comment the report. It needs no model files
-(lexical retrieval) but needs a free Groq or Gemini key as a repo secret. **It has not been run on a live PR yet.**
+(lexical retrieval) but needs a free Groq or Gemini key as a repo secret. **It has not been run on a live PR yet.** Optional input `ask-file` (a path in the checked-out repo) audits against the prompt you gave the agent instead of the PR text. For real use pin the Action to a release tag or a full commit SHA, not `@main`.
 Each run also uploads the full HTML report (score breakdown + evidence viewer) as a workflow artifact named
 `pr-intent-audit-report`. Fork PRs get no secrets, so they are skipped.
 
@@ -199,7 +212,7 @@ python bench\train_relevance.py      # CodeBERT cross-encoder -> models/relevanc
 python bench\train_verdict.py        # verdict + scope-creep classifiers -> models/verdict.joblib
 ```
 
-Without `models/`, use lexical retrieval (the default quick start): `pr-audit run <PR_URL> --retrieval lexical`. It needs a free Groq or Gemini key in `.env`. Whether lexical retrieval matches the CodeBERT retriever is not established yet: the comparison runs were invalid (judge errors) and are not reported.
+Without `models/`, use lexical retrieval (the default quick start): `pr-audit run <PR_URL> --retrieval lexical`. It needs a free Groq or Gemini key in `.env`. On retrieval alone lexical is at least as good as CodeBERT (table above). End to end under the same verifier rule, CodeBERT's point estimates are a little better (faults called `missing` 15/28 vs 10/24, false alarms 1/19 vs 3/16, abstained 5 vs 9), but the intervals overlap heavily on 42 requirements, so no advantage is claimed.
 
 ## License
 

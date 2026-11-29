@@ -302,7 +302,8 @@
  "llm_calls": {
   "cache": 93,
   "net": 0,
-  "fail": 0
+  "fail": 0,
+  "groq_tokens": 0
  },
  "llm_by_provider_this_run": {},
  "gemini_model": null

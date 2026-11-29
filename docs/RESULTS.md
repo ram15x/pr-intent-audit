@@ -7,7 +7,7 @@ Faults: all hunks a requirement points at are removed; controls share no hunks w
 |---|---|---|---|---|---|---|---|---|
 | ours-only (trained models) | 0.917 | 0.943 | 4 | 3/32 | 0.03-0.24 | 0/32 | 1/26 | n/a |
 | hybrid: our top-5 hunks + LLM judge + our verifier | 0.966 | 0.824 | 5 | 21/28 | 0.57-0.87 | 15/28 | 1/19 | 0 |
-| hybrid ablation: judge sees all hunks (no retrieval) | 0.963 | 0.839 | 9 | 20/26 | 0.58-0.89 | 16/26 | 2/18 | 0 |
+| hybrid ablation: judge sees all hunks (no retrieval) | 0.964 | 0.844 | 7 | 21/27 | 0.59-0.89 | 16/27 | 2/18 | 0 |
 | hybrid ablation: no verifier | 0.97 | 0.821 | 0 | 19/31 | 0.44-0.76 | 15/31 | 1/26 | 0 |
 | hybrid ablation: lexical word-overlap retrieval instead of our CodeBERT retriever | 0.96 | 0.8 | 9 | 18/24 | 0.55-0.88 | 10/24 | 3/16 | 0 |
 | hybrid: lexical retrieval + `--escalate` (top-12 second pass) | 0.964 | 0.818 | 6 | 19/27 | 0.52-0.84 | 11/27 | 3/18 | 0 |
@@ -16,7 +16,7 @@ Faults: all hunks a requirement points at are removed; controls share no hunks w
 
 Caveats: faults are injected only where the baseline said 'done', so denominators differ per row;
 gold base rate of 'done' is 39/42 = 0.93, so precision must be read against 0.93; the gold set has no 'missing' labels, so every
-'missing' result comes from synthetic removals (omissions only); judge calls were mostly Groq gpt-oss-120b. Rows 'lexical', '--escalate' and '--context' were recomputed from cached judge answers under the added-lines-only verifier (the default since DECISIONS w); the first four rows (CodeBERT retriever, no-retrieval and no-verifier ablations) and the naive row come from earlier runs under the older any-line rule or no verifier, so compare them with care.
+'missing' result comes from synthetic removals (omissions only); judge calls were mostly Groq gpt-oss-120b. Rows 'lexical', '--escalate' and '--context' were recomputed from cached judge answers under the added-lines-only verifier (the default since DECISIONS w); the CodeBERT hybrid and no-retrieval rows were recomputed the same way (CodeBERT identical to its earlier numbers; no-retrieval moved slightly). Rows without a verifier (naive, no-verifier ablation) and the ours-only row (trained models, no LLM) do not depend on that rule, so every row is now on the same footing.
 
 ### Large PRs (4 PRs, 13 requirements; labels by Claude, NOT human-reviewed; tiny sample)
 
@@ -38,12 +38,14 @@ Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` req
 
 | retrieval | hit@1 | hit@3 | hit@5 (95% CI) | hit@5 on PRs with 10+ hunks |
 |---|---|---|---|---|
-| lexical (IDF overlap) | 0.54 | 0.806 | 0.879 [0.81, 0.93] | 0.77 |
+| lexical (IDF overlap) | 0.532 | 0.806 | 0.879 [0.81, 0.93] | 0.77 |
 | lexical, full hunk text | 0.556 | 0.839 | 0.863 [0.79, 0.91] | 0.721 |
 | bm25 | 0.589 | 0.774 | 0.815 [0.74, 0.87] | 0.639 |
 | bm25, full hunk text | 0.597 | 0.798 | 0.847 [0.77, 0.9] | 0.689 |
 | fusion lexical+bm25 | 0.556 | 0.806 | 0.871 [0.8, 0.92] | 0.754 |
 | bm25 + named identifiers/paths (full text) | 0.653 | 0.806 | 0.863 [0.79, 0.91] | 0.721 |
-| lexical + named identifiers/paths | 0.605 | 0.815 | 0.879 [0.81, 0.93] | 0.77 |
+| lexical + named identifiers/paths | 0.597 | 0.815 | 0.879 [0.81, 0.93] | 0.77 |
+| CodeBERT cross-encoder (ours) | 0.484 | 0.677 | 0.839 [0.76, 0.89] | 0.689 |
+| fusion CodeBERT+lexical | 0.508 | 0.774 | 0.887 [0.82, 0.93] | 0.77 |
 
 Random ranking would reach hit@5 = 0.58 overall (most gold PRs are small) and 0.219 on the large ones, so only the large-PR column discriminates, and with n=61 one requirement is 2 points. The large-PR labels were drafted by Claude and are not reviewed by the owner. CodeBERT rows appear only if the last run had torch; no gold PR was in the CodeBERT training set. Variants with identifier boosting use identifiers the requirement names verbatim (backticked names, paths, snake_case/camelCase; weights fixed before looking at results). Differences of a few points are within noise: treat the best variants as candidates, not established gains.

@@ -197,7 +197,7 @@ document.getElementById("copyc").onclick=function(){
 /* ---------- how the score was computed ---------- */
 (function(){
   var B=D.breakdown,sec=el("section","fade");
-  add(sec,el("h2",null,"How this score was computed"),el("p","sub","Every decided requirement earns points: done = 1, partial = 0.5, missing = 0. The score is the average, minus a small penalty for unclaimed code. Nothing else enters. Hover a row to see where it lives in the diff."));
+  add(sec,el("h2",null,"How this score was computed"),el("p","sub","Every decided requirement earns points: done = 1, partial = 0.5, missing = 0. The score is the average of those points over the requirements that could be decided. Nothing else enters: unmapped changes and undecided requirements do not change it. Hover a row to see where it lives in the diff."));
   var card=el("div","card pad calc");
   if(!B.decided.length)card.appendChild(el("div","none","No requirement could be decided, so there is no score."));
   B.decided.forEach(function(r){
