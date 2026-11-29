@@ -284,3 +284,12 @@ mostly notices whole-requirement omissions, not partial ones; no claim about par
   move; in the 4 gold sets the rule matches 3 requirements (one hand-labelled UNCLEAR, one composite labelled done, one excluded).
 - Action input `ask-file` (path in the checked-out repo) is passed to `pr-audit run --ask-file`; never run on a live PR yet.
 - Markdown report (used for the PR comment) now states "Verified verdicts: N of M requirements", plus requirements dropped by the cap.
+
+## (ac) Large PRs, extended gold set, lexical + verifier (first clean run: judge_errors 0; 16 PRs, 66 requirements)
+Precision 1.0, recall 0.481 [0.35, 0.61], abstained 7, false-done 0/7, faults no longer done 23/25 [0.75, 0.98], called missing 12/25, false alarms 2/14.
+Gold `done` (58) -> pred done 25, partial 19, missing 8, unclear 6; gold `missing` 5/5 -> missing. Labels are Claude-drafted, not owner-reviewed.
+Offline retrieval check on the 58 gold-done requirements (cache replay, no quota): judged missing: 7 of 8 have no gold hunk in the top-5
+(retrieval miss on a big PR; `--escalate` targets exactly this and is untested here); judged partial: 15 of 19 had the gold hunk in the top-5,
+so the judge is stricter than the label or the label is lenient (cannot tell without owner review); judged unclear: 6 of 6 had it (verifier downgrades).
+Read: on big PRs the pipeline is very cautious (no false done) but under-claims; recall on true done is about half. 67.7K Groq tokens (rest cached).
+This table is not comparable with the older 4-PR large rows. Next: `--escalate` on the large set, and owner review of the 19 done-vs-partial disagreements.

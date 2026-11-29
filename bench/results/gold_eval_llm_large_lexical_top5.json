@@ -1,0 +1,457 @@
+{
+ "summary": {
+  "requirements_scored": 66,
+  "abstained": 7,
+  "done_precision": 1.0,
+  "done_recall": 0.481,
+  "false_done_on_notdone": "0/7",
+  "fault_catch_not_done": "23/25",
+  "fault_catch_missing": "12/25",
+  "false_alarm_other_reqs": "2/14",
+  "labels_human_reviewed": false,
+  "judge_errors": 0,
+  "judge_error_examples": [],
+  "fault_catch_not_done_95ci": [
+   0.75,
+   0.98
+  ],
+  "fault_catch_missing_95ci": [
+   0.3,
+   0.67
+  ],
+  "done_recall_95ci": [
+   0.35,
+   0.61
+  ],
+  "confusion_gold_x_pred[done,partial,missing,unclear]": {
+   "done": [
+    25,
+    19,
+    8,
+    6
+   ],
+   "partial": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "missing": [
+    0,
+    0,
+    5,
+    0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "pr": "upm-agile-team2/upm-entrepreneurship-platform/pull/32",
+   "req": 1,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "upm-agile-team2/upm-entrepreneurship-platform/pull/32",
+   "req": 2,
+   "gold": "partial",
+   "pred": "missing"
+  },
+  {
+   "pr": "upm-agile-team2/upm-entrepreneurship-platform/pull/32",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "upm-agile-team2/upm-entrepreneurship-platform/pull/32",
+   "req": 4,
+   "gold": "missing",
+   "pred": "missing"
+  },
+  {
+   "pr": "daniela-tio/project-relay/pull/48",
+   "req": 1,
+   "gold": "missing",
+   "pred": "missing"
+  },
+  {
+   "pr": "daniela-tio/project-relay/pull/48",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "daniela-tio/project-relay/pull/48",
+   "req": 3,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "NASA-ACROSS/across-data-ingestion/pull/61",
+   "req": 1,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "NASA-ACROSS/across-data-ingestion/pull/61",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "NASA-ACROSS/across-data-ingestion/pull/61",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "EvilBit-Labs/opnDossier/pull/71",
+   "req": 1,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "EvilBit-Labs/opnDossier/pull/71",
+   "req": 2,
+   "gold": "missing",
+   "pred": "missing"
+  },
+  {
+   "pr": "EvilBit-Labs/opnDossier/pull/71",
+   "req": 3,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "Ikey168/Noesis/pull/285",
+   "req": 1,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "Ikey168/Noesis/pull/285",
+   "req": 2,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "Ikey168/Noesis/pull/285",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "Ikey168/Noesis/pull/285",
+   "req": 4,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "Ikey168/Noesis/pull/285",
+   "req": 5,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "bec-project/bec_widgets/pull/686",
+   "req": 1,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "bec-project/bec_widgets/pull/686",
+   "req": 3,
+   "gold": "missing",
+   "pred": "missing"
+  },
+  {
+   "pr": "bec-project/bec_widgets/pull/686",
+   "req": 4,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "bec-project/bec_widgets/pull/686",
+   "req": 5,
+   "gold": "missing",
+   "pred": "missing"
+  },
+  {
+   "pr": "juntagrico/juntagrico-paas/pull/19",
+   "req": 1,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "juntagrico/juntagrico-paas/pull/19",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "juntagrico/juntagrico-paas/pull/19",
+   "req": 3,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "reductstore/reduct-grafana/pull/13",
+   "req": 2,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "reductstore/reduct-grafana/pull/13",
+   "req": 3,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 1,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 3,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 4,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 5,
+   "gold": "partial",
+   "pred": "partial"
+  },
+  {
+   "pr": "kadai-io/kadai/pull/1329",
+   "req": 6,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 1,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 2,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 4,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 5,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 6,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DomiDre/gauss-quad/pull/141",
+   "req": 7,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "StudyConnect-ZHAW/Backend/pull/109",
+   "req": 1,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "StudyConnect-ZHAW/Backend/pull/109",
+   "req": 2,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "StudyConnect-ZHAW/Backend/pull/109",
+   "req": 3,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "StudyConnect-ZHAW/Backend/pull/109",
+   "req": 4,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "StudyConnect-ZHAW/Backend/pull/109",
+   "req": 5,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "jjuanrivvera/canvas-lms-kit/pull/20",
+   "req": 1,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "jjuanrivvera/canvas-lms-kit/pull/20",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "jjuanrivvera/canvas-lms-kit/pull/20",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "jjuanrivvera/canvas-lms-kit/pull/20",
+   "req": 5,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "jjuanrivvera/canvas-lms-kit/pull/20",
+   "req": 6,
+   "gold": "done",
+   "pred": "missing"
+  },
+  {
+   "pr": "reductstore/reduct-grafana/pull/28",
+   "req": 1,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "reductstore/reduct-grafana/pull/28",
+   "req": 2,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "reductstore/reduct-grafana/pull/28",
+   "req": 3,
+   "gold": "partial",
+   "pred": "unclear"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 1,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 2,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 3,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 4,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 5,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/306",
+   "req": 6,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/304",
+   "req": 1,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/304",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/304",
+   "req": 3,
+   "gold": "done",
+   "pred": "partial"
+  },
+  {
+   "pr": "DialmasterOrg/Youtarr/pull/304",
+   "req": 5,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "IT-Academy-BCN/ita-challenges-frontend/pull/753",
+   "req": 1,
+   "gold": "done",
+   "pred": "unclear"
+  },
+  {
+   "pr": "IT-Academy-BCN/ita-challenges-frontend/pull/753",
+   "req": 2,
+   "gold": "done",
+   "pred": "done"
+  },
+  {
+   "pr": "IT-Academy-BCN/ita-challenges-frontend/pull/753",
+   "req": 3,
+   "gold": "done",
+   "pred": "done"
+  }
+ ],
+ "variant": "large_lexical_top5",
+ "llm_calls": {
+  "cache": 75,
+  "net": 37,
+  "fail": 0,
+  "groq_tokens": 67699
+ },
+ "llm_by_provider_this_run": {
+  "gemini": 7,
+  "groq": 30
+ },
+ "gemini_model": "gemini-3.5-flash"
+}

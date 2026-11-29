@@ -26,6 +26,14 @@ gold base rate of 'done' is 39/42 = 0.93, so precision must be read against 0.93
 | large PRs: judge sees all hunks (prompt is length-capped) **(INVALID: 7 judge calls failed, HTTP 413/429)** | 1.0 | 1.0 | 7 | 4/5 | 0.38-0.96 | 2/5 | 0/6 | 7 | {'done': [5, 0, 0, 4], 'partial': [0, 0, 0, 1], 'missing': [0, 0, 1, 2]} |
 | large PRs: top-5, no verifier | 1.0 | 0.778 | 0 | 4/7 | 0.25-0.84 | 2/7 | 2/8 | n/a | {'done': [7, 0, 2, 0], 'partial': [0, 1, 0, 0], 'missing': [0, 0, 3, 0]} |
 
+### Large PRs, extended set (16 PRs, 66 requirements; lexical retrieval + verifier; labels drafted by Claude, NOT human-reviewed)
+
+| variant | done precision | done recall | abstained | faults no longer 'done' | 95% CI | faults -> 'missing' | false alarms | judge errors | confusion gold x pred [done,partial,missing,unclear] |
+|---|---|---|---|---|---|---|---|---|---|
+| lexical top-5 + verifier | 1.0 | 0.481 | 7 | 23/25 | 0.75-0.98 | 12/25 | 2/14 | 0 | {'done': [25, 19, 8, 6], 'partial': [0, 1, 1, 1], 'missing': [0, 0, 5, 0]} |
+
+Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label.
+
 ### Retrieval only: is the right hunk in the top k? (124 gold requirements, 35 PRs; no LLM involved)
 
 | retrieval | hit@1 | hit@3 | hit@5 (95% CI) | hit@5 on PRs with 10+ hunks |

@@ -51,8 +51,7 @@ L += ["", "Caveats: faults are injected only where the baseline said 'done', so 
 big = []
 for tag, name in [("large_top5", "large PRs (36-98 hunks): top-5 + verifier"),
                   ("large_all", "large PRs: judge sees all hunks (prompt is length-capped)"),
-                  ("large_top5_noverify", "large PRs: top-5, no verifier"),
-                  ("large_lexical_top5", "large PRs: lexical retrieval instead of our CodeBERT retriever")]:
+                  ("large_top5_noverify", "large PRs: top-5, no verifier")]:
     p = R / f"gold_eval_llm_{tag}.json"
     if p.exists():
         _s = json.loads(p.read_text(encoding="utf-8"))["summary"]
@@ -65,6 +64,18 @@ if big:
         L.append(f"| {n} | {s.get('done_precision')} | {s.get('done_recall')} | {s.get('abstained')} | {s.get('fault_catch_not_done')} | "
                  f"{ci(s,'fault_catch_not_done_95ci')} | {s.get('fault_catch_missing')} | {s.get('false_alarm_other_reqs')} | {s.get('judge_errors', 'n/a')} | "
                  f"{s.get('confusion_gold_x_pred[done,partial,missing,unclear]')} |")
+
+_xp = R / "gold_eval_llm_large_lexical_top5.json"
+if _xp.exists():
+    _s = json.loads(_xp.read_text(encoding="utf-8"))["summary"]
+    _inv = f" **(INVALID: {_s['judge_errors']} judge calls failed)**" if _s.get("judge_errors") else ""
+    L += ["", f"### Large PRs, extended set (16 PRs, {_s['requirements_scored']} requirements; lexical retrieval + verifier; labels drafted by Claude, NOT human-reviewed)", "",
+          "| variant | done precision | done recall | abstained | faults no longer 'done' | 95% CI | faults -> 'missing' | false alarms | judge errors | confusion gold x pred [done,partial,missing,unclear] |",
+          "|---|---|---|---|---|---|---|---|---|---|",
+          f"| lexical top-5 + verifier{_inv} | {_s.get('done_precision')} | {_s.get('done_recall')} | {_s.get('abstained')} | {_s.get('fault_catch_not_done')} | "
+          f"{ci(_s,'fault_catch_not_done_95ci')} | {_s.get('fault_catch_missing')} | {_s.get('false_alarm_other_reqs')} | {_s.get('judge_errors', 'n/a')} | "
+          f"{_s.get('confusion_gold_x_pred[done,partial,missing,unclear]')} |",
+          "", "Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label."]
 
 rp = R / "retrieval.json"
 if rp.exists():
