@@ -1,0 +1,6 @@
+- Verify evidence against added lines only.
+- Include untracked files in local audits.
+- Fix score inflation caused by unclear requirements.
+- Remove scope-creep penalties.
+- Report requirement truncation.
+- Distinguish code evidence from test-execution evidence.

@@ -13,4 +13,6 @@
 
 ## Status (2026-11-29)
 Done: 2 (all valid runs recorded: lexical, escalate, context, naive, partial, large-lexical), 3 (license counts unchanged: 16 of 28), 4 (README refreshed; generated block from RESULTS.md), 5 (DECISIONS w to ad), 7 (67 tests, clean-clone install and `serve` check).
-Open: 1 (CodeBERT rows need torch), 6 (retake the two report screenshots from the current `docs/demo_report.html`), `--escalate` on the large set, owner review of gold labels, real-PR collection, live Action run.
+Open: 1 (CodeBERT rows need torch), `--escalate` on the large set, owner review of gold labels, real-PR collection, live Action run.
+
+Update 2026-11-30: report screenshots retaken from the current demo (overview, evidence, unmapped changes); stale-screenshot note removed.

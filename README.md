@@ -102,8 +102,8 @@ Random ranking would reach hit@5 = 0.58 overall (most gold PRs are small) and 0.
 
 ![Score, breakdown and diff map](docs/report-overview.png)
 ![Evidence viewer: the exact diff lines behind a verdict](docs/report-evidence.png)
+![Unmapped changes: code no requirement claims, listed but not scored](docs/report-unmapped.png)
 
-*These two screenshots predate two changes: the scope-creep penalty was removed (unclaimed code is now listed as "unmapped changes" and never scored) and execution requirements are marked unclear. The current `docs/demo_report.html` reflects both.*
 
 `docs/demo_report.html` (open it in a browser) is a real audit of a public, MIT-licensed PR, built from saved judge
 responses, not a live run. The PR was chosen only because the saved responses cover all its requirements and its repo has

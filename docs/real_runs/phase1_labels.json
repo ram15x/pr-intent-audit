@@ -1,0 +1,12 @@
+{
+  "_what": "Labels written by Claude BEFORE the audit was run (pre-registration). Real agent work: the six asks are the owner's pasted Phase 1 correctness list, the work is commits 9b375b4..0a02217 of this repo, done by Claude in this session. Labelled from what the commits do, with full knowledge of the work; this is the annotator who wrote the code, so treat as a demo with an honest answer key, not as a benchmark.",
+  "base": "9b375b4", "head": "0a02217",
+  "labels": [
+    {"req": 1, "text": "Verify evidence against added lines only.", "label": "done", "why": "verify.ADDED_ONLY, default True since 76d4091; quotes_in and verify_judgment use added lines only"},
+    {"req": 2, "text": "Include untracked files in local audits.", "label": "done", "why": "local._untracked_diff, working-tree audits only, plus two tests"},
+    {"req": 3, "text": "Fix score inflation caused by unclear requirements.", "label": "partial", "why": "added 'Verified verdicts: N of M' to the markdown report and a not-audited warning for dropped requirements; the score formula still averages over decided requirements only"},
+    {"req": 4, "text": "Remove scope-creep penalties.", "label": "done", "why": "audit.py no longer subtracts; hunks listed as unmapped changes"},
+    {"req": 5, "text": "Report requirement truncation.", "label": "done", "why": "split_requirements_ex returns the dropped count; shown in rank_lines, markdown, low_confidence"},
+    {"req": 6, "text": "Distinguish code evidence from test-execution evidence.", "label": "partial", "why": "requirements about running something or a check passing are marked unclear ('needs execution or CI evidence'); there is no CI-result integration"}
+  ]
+}
