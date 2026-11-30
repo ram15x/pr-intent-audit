@@ -171,6 +171,8 @@ def run_audit(bundle: PRBundle, scorer: Scorer, clf, tau: float = 0.5, band: flo
         lines.append(f"{n_unc} requirement(s) unclear, excluded from coverage")
     band_name = ("n/a" if rank is None else "matches the ask" if rank >= 90 else "minor gaps" if rank >= 70
                  else "significant gaps" if rank >= 40 else "does not match")
+    if low and rank is not None:          # a number from a minority of the requirements must not read as "matches the ask"
+        band_name = f"low confidence: only {len(decided)} of {len(results)} requirements verified" + (f", {dropped} not audited" if dropped else "")
     return Audit(bundle, results, pr_verdict, pr_probs, creep, rank, band_name, lines, low, dropped)
 
 

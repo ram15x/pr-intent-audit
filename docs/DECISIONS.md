@@ -321,3 +321,10 @@ which matches the README: retrieval's value is cost and the free-tier token limi
 See docs/GOLD_RECHECK.md. Of 8 gold-done judged missing: 5 retrieval misses on clear implementations, 2 non-requirement labels (type-name fragments), 1 generous label.
 Of 19 judged partial: about 6 generous labels, about 6 on very large hunks (judge sees ~2,800 characters per hunk), about 7 arguable.
 Hypothesis to test when quota allows (needs a flag, not built): a larger per-hunk character budget for the top-ranked hunks. Not measured, no claim made.
+
+## (ai) First real-work audit attempt was invalid; it exposed a score-inflation display bug
+`pr-audit local docs/real_runs/ask_phase1.txt --base 9b375b4 --head 0a02217` (2026-12-01): 5 of 6 judge calls failed (Groq "daily quota exhausted", Gemini
+ReadTimeout), so no verdict was read and the output files were deleted. Quota note: Groq's limit behaves like a rolling 24 h window, not a fixed reset time
+(the large run at ~22:40 IST the day before still counted). The failed run also printed `rank: 100 (matches the ask)` with only 1 of 6 requirements decided.
+Fixed: when more than 30% of requirements are undecided (or any were not audited) the band reads "low confidence: only N of M requirements verified" and the
+HTML pill is neutral instead of green (tests/test_low_confidence_band.py). The frozen labels in docs/real_runs/phase1_labels.json stay untouched; the audit is to be rerun.

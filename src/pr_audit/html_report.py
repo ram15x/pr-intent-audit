@@ -232,7 +232,7 @@ function openReq(id,scroll,hunk){
   var nv=D.reqs.filter(function(r){return (r.status==="done"||r.status==="partial")&&r.evidence.length}).length;
   var summ=el("div","sub",nv+" of "+D.reqs.length+" requirements have a verdict backed by verified diff evidence; "+D.reqs.filter(function(r){return r.status==="unclear"}).length+" could not be decided.");
   summ.style.marginTop="10px";
-  add(right,el("h1",null,D.pr.title||D.pr.source),s,el("span","band "+bandCls(rk),D.band),chips,summ);
+  add(right,el("h1",null,D.pr.title||D.pr.source),s,el("span","band "+bandCls(D.low_confidence?null:rk),D.band),chips,summ);
   if(D.low_confidence)right.appendChild(el("div","banner","Low confidence: more than 30% of the requirements could not be decided, so the score covers only part of the ask."));
   D.pr.notes.forEach(function(n){right.appendChild(el("div","banner",n))});
   add(c,ring,right);app.appendChild(c);
