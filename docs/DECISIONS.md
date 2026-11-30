@@ -316,3 +316,8 @@ because it needs no model files. Remaining un-recomputed rows: no-retrieval `all
 Precision 0.964, recall 0.844, abstained 7 (was 9), faults no longer done 21/27 [0.59, 0.89], called missing 16/27 [0.41, 0.75], false alarms 2/18
 (earlier: 0.963 / 0.839, 9, 20/26, 16/26, 2/18). On the 14-PR set (mostly small PRs) showing the judge every hunk is as good as retrieval plus top-5,
 which matches the README: retrieval's value is cost and the free-tier token limit on large PRs, not accuracy. Every table row now uses the same verifier rule.
+
+## (ah) Large-set recheck of the 27 disagreements (qualitative; labels unchanged)
+See docs/GOLD_RECHECK.md. Of 8 gold-done judged missing: 5 retrieval misses on clear implementations, 2 non-requirement labels (type-name fragments), 1 generous label.
+Of 19 judged partial: about 6 generous labels, about 6 on very large hunks (judge sees ~2,800 characters per hunk), about 7 arguable.
+Hypothesis to test when quota allows (needs a flag, not built): a larger per-hunk character budget for the top-ranked hunks. Not measured, no claim made.

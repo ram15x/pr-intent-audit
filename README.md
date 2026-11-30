@@ -178,7 +178,7 @@ step-by-step breakdown of how it was computed (done = 1, partial = 0.5, missing 
 - **English, public repos only.** Non-English asks are mostly `unclear`. Judging used mostly Groq gpt-oss-120b because
   the Gemini free quota ran out repeatedly.
 - **Requirements about running something are not judged.** "Run pytest" or "CI must be green" cannot be proven from a diff, so they come back `unclear` ("needs execution or CI evidence"). The benchmark scripts call the judge directly and do not apply this rule.
-- **Big PRs are under-claimed.** On the 16-PR large set recall on true `done` is 0.48 [0.35, 0.61] with no false `done`: 7 of 8 "missing" calls were retrieval misses (right hunk not in the top 5), and the judge calls `partial` more often than the drafted labels do.
+- **Big PRs are under-claimed.** (A qualitative recheck of the 27 disagreements is in `docs/GOLD_RECHECK.md`: about 5 retrieval misses, about 9 generous or wrong labels, about 6 possibly caused by the judge seeing only part of very large hunks.) On the 16-PR large set recall on true `done` is 0.48 [0.35, 0.61] with no false `done`: 7 of 8 "missing" calls were retrieval misses (right hunk not in the top 5), and the judge calls `partial` more often than the drafted labels do.
 
 ## Not measured yet
 

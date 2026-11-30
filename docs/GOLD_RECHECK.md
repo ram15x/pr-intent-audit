@@ -28,3 +28,24 @@ exactly the negative requirements above, where abstaining is arguably the right 
 label generosity, not a miss. The third (gateway7 R4) the pipeline called `done`. Nothing here supports raising the headline numbers.
 
 Not rechecked yet: the 22 entries of the extra set and the 27 large-set disagreements (8 gold-done judged missing, 19 judged partial).
+
+## Large set: the 27 gold-`done` requirements the lexical pipeline judged `missing` (8) or `partial` (19)
+Same caveat: Claude reading the full hunks, same annotator as the drafts, no label changed. Qualitative reading, not a re-score.
+
+**Judged `missing` (8):**
+- 5 are real pipeline misses on clear implementations (the gold hunk was not among the 5 shown to the judge): opnDossier#71 R3, kadai#1329 R6 ("Added tests"), gauss-quad#141 R7 ("Add the trapezoidal rule", an entire `src/trapezoid/mod.rs`), StudyConnect#109 R3 (`[StringLength(...)]` added), canvas-lms-kit#20 R6 ("Unit Tests", 567 test lines). Short or generic requirement text gives lexical retrieval little to match.
+- 2 are label errors: kadai#1329 R1 and R3 are the bare type names `TaskHistoryEvent` and `ClassificationHistoryEvent`, i.e. splitter fragments that are not requirements; they should be `exclude`, not `done`.
+- 1 is a generous label: StudyConnect#109 R1 (consistent UTC datetimes) shows `ToUniversalTime()` only in the group and comment mappers: `partial` at best.
+
+**Judged `partial` (19)** (rough split of my reading):
+- about 6 labels are generous because the diff cannot show the whole requirement: Youtarr#306 R3 and R5 (the labels' own notes say "'all' cannot be verified"), StudyConnect#109 R2 (vague) and R4 (diff exposes a `User` object, not a user id), upm#32 R1 (the `npm install` step is not a code change), Youtarr#304 R3 ("improve mocking patterns").
+- about 6 involve very large hunks (Noesis#285 R2 and R5: one 484-line hunk; bec_widgets#686 R4: 240 lines; gauss-quad R4; project-relay R3; reduct-grafana#28 R2). The judge sees about 2,800 characters per hunk (`hunk_view`: the lines most related to the requirement plus neighbours), so on a 484-line hunk it sees a fraction. Untested hypothesis: a larger per-hunk budget for top-ranked hunks would turn some of these into `done`.
+- about 7 are arguable (partial is a defensible reading): kadai#1329 R4 (three entities), juntagrico R3 (spread over files), gauss-quad R5, and others.
+
+What it means: the large-set recall of 0.48 mixes three things: retrieval misses (about 5 of 27), label generosity or errors (about 9 of 27), and a possible view-size effect (about 6 of 27). Only the first and third are pipeline problems. Not rechecked: the 22 extra-set entries.
+
+## Decisions on the rule-dependent labels (assistant's call, delegated by the owner, 2026-11-30)
+- Rule used for any future relabel: **strict**, i.e. `done` means the added lines show it; an absence of a change ("does NOT ...", "changes no prompt", "remain enabled") is `unclear`.
+- No label was changed (DECISIONS ad: relabelling after seeing results biases the benchmark). The three affected entries (Canasta#924 R5, sigma#380 R3, gateway7#150 R4) stay `done` in the JSON and are listed here as rule-dependent.
+- Two clear label errors are also left in place but named: kadai#1329 R1 and R3 are splitter fragments (type names), not requirements, and should be `exclude`.
+- Sensitivity (computed, not applied): excluding those two entries moves large-set recall on decided `done` from 0.481 (25/52) to 0.500 (25/50). Nothing else is claimed from the rechecks.
