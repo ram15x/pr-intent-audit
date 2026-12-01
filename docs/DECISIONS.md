@@ -328,3 +328,11 @@ ReadTimeout), so no verdict was read and the output files were deleted. Quota no
 (the large run at ~22:40 IST the day before still counted). The failed run also printed `rank: 100 (matches the ask)` with only 1 of 6 requirements decided.
 Fixed: when more than 30% of requirements are undecided (or any were not audited) the band reads "low confidence: only N of M requirements verified" and the
 HTML pill is neutral instead of green (tests/test_low_confidence_band.py). The frozen labels in docs/real_runs/phase1_labels.json stay untouched; the audit is to be rerun.
+
+## (aj) Valid rerun of the real-work audit vs frozen labels (2026-12-01)
+Rerun of `pr-audit local docs/real_runs/ask_phase1.txt --base 9b375b4 --head 0a02217 --retrieval lexical`: rank 67, 27 unmapped hunks, all 6 judged.
+The earlier "rank 100" prints (entry ai) were the invalid quota-failed runs, not a second valid result; 67 is the only valid run so far.
+Frozen labels vs tool: R1 done/done, R2 done/done (agree); R3 partial/done (judge reasoned the score excludes unclear; the formula was unchanged, only a display line was added);
+R4 done/missing and R5 done/missing (retrieval top-5 missed the hunks in audit.py and requirements.py, which sit in the unmapped list);
+R6 partial/done. Agreement 2/6. One run, single annotator, no label changed afterwards. Report: docs/real_runs/phase1_report.md.
+Reading: the two "missing" calls are the known lexical top-5 limit; a missing verdict on work that exists is the costly error, and the unmapped list is where a reviewer would catch it.

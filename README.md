@@ -128,6 +128,11 @@ pr-audit local prompt.txt --base main~3 --head HEAD --retrieval lexical --html r
 `--head ''` audits the uncommitted working tree against `--base`, including new untracked (non-ignored, text, under 200 KB) files such as modules an agent just created. It uses plain `git diff` (refs are validated; no shell)
 and the same retrieval, judge and verifier as a PR audit. Nothing leaves your machine except the hunks sent to the judge.
 
+**One real run (this repo's own Phase-1 commits, 6 requirements, labels frozen before the run).** The tool agreed with my labels on 2 of 6.
+On R4 and R5 it said *missing* although the work exists: retrieval did not surface those hunks (they showed up under "Unmapped changes"). On R3 and R6 it said
+*done* where I had said *partial*; for R3 its reasoning misread the score formula. Same annotator wrote both sides, one run, so this is a demo of the failure modes,
+not a measurement. Details: `docs/DECISIONS.md` (aj), report in `docs/real_runs/phase1_report.md`.
+
 ## Web app
 
 ```
