@@ -75,7 +75,17 @@ if _xp.exists():
           f"| lexical top-5 + verifier{_inv} | {_s.get('done_precision')} | {_s.get('done_recall')} | {_s.get('abstained')} | {_s.get('fault_catch_not_done')} | "
           f"{ci(_s,'fault_catch_not_done_95ci')} | {_s.get('fault_catch_missing')} | {_s.get('false_alarm_other_reqs')} | {_s.get('judge_errors', 'n/a')} | "
           f"{_s.get('confusion_gold_x_pred[done,partial,missing,unclear]')} |",
-          "", "Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label."]
+          ]
+    _ep = R / "gold_eval_llm_large_lexical_escalate_top5.json"
+    if _ep.exists():
+        _e = json.loads(_ep.read_text(encoding="utf-8"))["summary"]
+        _einv = f" **(INVALID: {_e['judge_errors']} judge calls failed)**" if _e.get("judge_errors") else ""
+        L.append(f"| lexical + `--escalate` (top-12 second pass){_einv} | {_e.get('done_precision')} | {_e.get('done_recall')} | {_e.get('abstained')} | {_e.get('fault_catch_not_done')} | "
+                 f"{ci(_e,'fault_catch_not_done_95ci')} | {_e.get('fault_catch_missing')} | {_e.get('false_alarm_other_reqs')} | {_e.get('judge_errors', 'n/a')} | "
+                 f"{_e.get('confusion_gold_x_pred[done,partial,missing,unclear]')} |")
+    L += [
+          "", "Why top-5 recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label.",
+          "With `--escalate` recall rises from 25/52 to 35/52 (gold-`done` requirements the judge decided on, judged done) (the done-to-missing cases fall 8 to 6, done-to-partial 19 to 11), with no false 'done' on the 7 gold-missing ones. Fault-to-'missing' did not improve (14/35 vs 12/25; the intervals overlap). The two rows have different fault denominators, so compare the confusion matrices, not the fractions."]
 
 rp = R / "retrieval.json"
 if rp.exists():

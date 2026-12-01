@@ -336,3 +336,9 @@ Frozen labels vs tool: R1 done/done, R2 done/done (agree); R3 partial/done (judg
 R4 done/missing and R5 done/missing (retrieval top-5 missed the hunks in audit.py and requirements.py, which sit in the unmapped list);
 R6 partial/done. Agreement 2/6. One run, single annotator, no label changed afterwards. Report: docs/real_runs/phase1_report.md.
 Reading: the two "missing" calls are the known lexical top-5 limit; a missing verdict on work that exists is the costly error, and the unmapped list is where a reviewer would catch it.
+
+## (ak) --escalate on the large set, measured (2026-12-02)
+`python bench\eval_gold_llm.py lexical escalate large`, 16 PRs, 66 requirements, judge_errors 0 (valid; 175 cache hits, 30 network calls all Groq, 12 provider failures absorbed by retry/fallback).
+Done recall 0.673 (35/52) vs 0.481 (25/52) for lexical top-5; precision 1.0; abstained 7 (same); false 'done' on gold-missing 0/7; false alarms 1/23 (was 2/14).
+Gold-done confusion: done 35, partial 11, missing 6, unclear 6 (was 25 / 19 / 8 / 6). Faults no longer done 25/35 [0.55, 0.84]; faults -> missing 14/35 [0.26, 0.56] vs 12/25: no gain there.
+Reading: escalation mostly rescues retrieval misses and some partial calls; it does not make the judge catch removed code better. Labels are Claude-drafted and were not changed after seeing this result.

@@ -31,8 +31,10 @@ gold base rate of 'done' is 39/42 = 0.93, so precision must be read against 0.93
 | variant | done precision | done recall | abstained | faults no longer 'done' | 95% CI | faults -> 'missing' | false alarms | judge errors | confusion gold x pred [done,partial,missing,unclear] |
 |---|---|---|---|---|---|---|---|---|---|
 | lexical top-5 + verifier | 1.0 | 0.481 | 7 | 23/25 | 0.75-0.98 | 12/25 | 2/14 | 0 | {'done': [25, 19, 8, 6], 'partial': [0, 1, 1, 1], 'missing': [0, 0, 5, 0]} |
+| lexical + `--escalate` (top-12 second pass) | 1.0 | 0.673 | 7 | 25/35 | 0.55-0.84 | 14/35 | 1/23 | 0 | {'done': [35, 11, 6, 6], 'partial': [0, 1, 1, 1], 'missing': [0, 0, 5, 0]} |
 
-Why recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label.
+Why top-5 recall is low here (offline check, DECISIONS ac): 7 of the 8 gold-`done` requirements judged `missing` had no gold hunk in the top-5 retrieved hunks (a retrieval miss on a big PR); 15 of the 19 judged `partial` did have it, so there the judge is stricter than the single-annotator label.
+With `--escalate` recall rises from 25/52 to 35/52 (gold-`done` requirements the judge decided on, judged done) (the done-to-missing cases fall 8 to 6, done-to-partial 19 to 11), with no false 'done' on the 7 gold-missing ones. Fault-to-'missing' did not improve (14/35 vs 12/25; the intervals overlap). The two rows have different fault denominators, so compare the confusion matrices, not the fractions.
 
 ### Retrieval only: is the right hunk in the top k? (124 gold requirements, 35 PRs; no LLM involved)
 
