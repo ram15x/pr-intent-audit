@@ -19,7 +19,7 @@ tested and rejected because more removed requirements slipped through (docs/DECI
 
 **Not shown, and the clean baseline run does not show it:** a naive whole-PR prompt (`bench/eval_naive.py`, one prompt, no retrieval,
 no verifier, 0 judge errors) scored precision 1.0, recall 0.744, caught 22/29 injected omissions as no-longer-done and called
-20/29 of them `missing`, against 18/26 and 10/26 for the lexical pipeline. Intervals overlap everywhere (n=42 requirements), so
+20/29 of them `missing`, against 18/24 and 10/24 for the lexical pipeline. Intervals overlap everywhere (n=42 requirements), so
 neither is better on this evidence. What the pipeline adds is checkable evidence (every quote is real diff text) and abstention
 instead of guessing; the naive prompt gives no such guarantee. Read the pipeline as "verdicts you can check", not "verdicts that
 are more often right".
