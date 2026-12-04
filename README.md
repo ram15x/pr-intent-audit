@@ -1,5 +1,7 @@
 # PR Intent Audit
 
+[![tests](https://github.com/ram15x/pr-intent-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/ram15x/pr-intent-audit/actions/workflows/tests.yml)
+
 Did the pull request do what was asked? Especially when a coding agent wrote it.
 
 Give it a PR URL and the ask (the prompt you gave Claude Code or Codex, or the issue/PR body). It splits the ask into
@@ -145,7 +147,7 @@ Opens a local app (http://127.0.0.1:8765): paste a PR URL or pick local commits,
 
 - Standard library only; binds to 127.0.0.1; API calls need the session cookie and a local Host header, so other websites cannot drive your API keys. One audit at a time, to protect the free-tier quota.
 - Same pipeline as the CLI (`pipeline.py`): lexical retrieval, LLM judge, verifier. "Wider search" is the experimental `--escalate`; "Show unchanged context" is measured but not an established gain (higher recall, more false alarms; docs/DECISIONS.md y).
-- Checked by 67 Python tests (whole suite) (lifecycle, auth, one-at-a-time, local-repo run with a stub judge) and a headless-DOM UI smoke test (`node tests/ui/smoke.js`, needs `npm install jsdom`). The author looked at the Example report, How it works, History and New audit screens in Chrome in the dark and light themes (layout fine); no live audit has been run through the UI yet, so if something looks off, open an issue.
+- Checked by 68 Python tests (whole suite) (lifecycle, auth, one-at-a-time, local-repo run with a stub judge) and a headless-DOM UI smoke test (`node tests/ui/smoke.js`, needs `npm install jsdom`). The author looked at the Example report, How it works, History and New audit screens in Chrome in the dark and light themes (layout fine); no live audit has been run through the UI yet, so if something looks off, open an issue.
 
 ## HTML report
 
