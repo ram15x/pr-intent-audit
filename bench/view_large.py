@@ -1,5 +1,5 @@
 """Labelling view for the large pool: python bench/view_large.py <substring of PR url> ..."""
-import sys, json; from pathlib import Path
+import sys; from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
 from pr_audit.schemas import PRBundle
 from pr_audit.requirements import split_requirements

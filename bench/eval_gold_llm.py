@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pr_audit.judge import judge_requirement
 from pr_audit.pairs import hunk_text
-from pr_audit.schemas import PRBundle, Verdict
+from pr_audit.schemas import PRBundle
 
 MAX_OTHERS = 2
 

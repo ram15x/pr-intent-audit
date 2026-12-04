@@ -32,7 +32,7 @@ with httpx.Client(timeout=30, follow_redirects=True) as c:
                     hs, _ = parse_diff(d.text)
                     ids = map_commit_hunks(hs, b.hunks)
                     if ids: rec["commits"].append({"sha": x["sha"][:10], "message": x["commit"]["message"][:400], "hunks": ids})
-        except Exception as e:
+        except Exception:
             pass
         tried += 1
         with OUT.open("a", encoding="utf-8") as f: f.write(json.dumps(rec) + "\n")   # also records empties so we skip them next time

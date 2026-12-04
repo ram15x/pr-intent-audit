@@ -1,5 +1,5 @@
 """Mine a pool of merged PRs whose ask has explicit acceptance criteria / checklists (easier to label correctly)."""
-import json, re, sys, time
+import json, sys, time
 from pathlib import Path
 import httpx
 ROOT = Path(__file__).resolve().parents[1]

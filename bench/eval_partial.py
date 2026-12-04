@@ -13,7 +13,7 @@ from pr_audit.schemas import PRBundle
 
 
 def run(llm, scorer, gold, bundles, log=print):
-    n = dropped_to = 0
+    n = 0
     verdicts = {"done": 0, "partial": 0, "missing": 0, "unclear": 0}
     for g in gold:
         b = bundles[g["pr"]]

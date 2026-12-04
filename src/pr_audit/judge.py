@@ -1,7 +1,6 @@
 """LLM judge for ONE requirement over a few candidate hunks. Output is untrusted: verified by verify.py."""
 from __future__ import annotations
 import json
-from .pairs import hunk_text
 from .schemas import Hunk, Judgment, Verdict
 from .verify import verify_judgment
 

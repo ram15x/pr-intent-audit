@@ -1,5 +1,5 @@
 """Mine LARGE merged PRs (30-150 hunks) with explicit acceptance criteria: tests whether retrieval matters when the judge cannot see everything."""
-import json, re, sys, time
+import json, sys, time
 from pathlib import Path
 import httpx
 ROOT = Path(__file__).resolve().parents[1]

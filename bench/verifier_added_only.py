@@ -5,7 +5,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "bench"))
 import eval_gold_llm as E
-import pr_audit.judge as J
 import pr_audit.verify as V
 from pr_audit.llm import LLM
 from pr_audit.lexical import lexical_scorer

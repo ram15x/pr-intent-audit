@@ -7,7 +7,7 @@ ICON = {"done": "DONE", "partial": "PARTIAL", "missing": "MISSING", "unclear": "
 def render_markdown(a: Audit, run_info: str = "") -> str:
     b = a.bundle
     rank = "n/a" if a.rank is None else f"{a.rank}/100"
-    out = [f"# PR Intent Audit", "", f"**PR:** {b.source}  ", f"**Title:** {b.title}  ",
+    out = ["# PR Intent Audit", "", f"**PR:** {b.source}  ", f"**Title:** {b.title}  ",
            f"**Ask source:** {b.ask_source}  ", f"**Rank:** {rank} ({a.band})"
            + ("  **low confidence: many requirements unclear**" if a.low_confidence else ""), ""]
     n_dec = sum(1 for r in a.reqs if r.status != "unclear" and not (r.optional and r.status == "missing"))

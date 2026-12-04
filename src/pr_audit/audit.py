@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
-from .coverage import best_per_req, features, orphan_flags
+from .coverage import features, orphan_flags
 from .inject import is_substantive
 from .pairs import hunk_text
 from .requirements import clean_ask, requirement_kind, split_requirements_ex

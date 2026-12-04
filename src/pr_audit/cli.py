@@ -1,5 +1,4 @@
 from __future__ import annotations
-import json
 from pathlib import Path
 import typer
 from .env import load_env
@@ -23,9 +22,7 @@ def run(url: str = typer.Argument(..., help="GitHub PR URL"),
         retrieval: str = typer.Option("auto", "--retrieval", help="auto | model | lexical. lexical = word overlap, no model files needed"),
         escalate: bool = typer.Option(False, "--escalate", help="Experimental: when the top-5 hunks do not give a verified 'done', look at the top 12 (max 2 judge calls per requirement)")):
     """Audit one PR against its ask and write a Markdown report."""
-    from .audit import load_scorer, run_audit
     from .ingest import fetch_pr
-    from .report import render_markdown
     load_env(ROOT / ".env")
     ask = ask_file.read_text(encoding="utf-8") if ask_file else None
     typer.echo("fetching PR ...")

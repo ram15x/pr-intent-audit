@@ -53,7 +53,6 @@ def test_judge_quotes_are_shown_only_under_the_hunk_that_contains_them():
 
 
 def test_missing_optional_requirement_is_not_counted_against_the_rank():
-    from pr_audit.schemas import PRBundle
     b = bundle().model_copy(update={"ask": "Approaches to evaluate:\n- We could add login support\n- We could add rate limiting\n"})
     a = run_audit(b, scorer, FakeClf(), tau=0.5, band=0.1)
     assert [(r.status, r.optional) for r in a.reqs] == [("done", True), ("missing", True)]

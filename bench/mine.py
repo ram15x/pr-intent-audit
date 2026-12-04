@@ -33,7 +33,7 @@ with httpx.Client(timeout=30) as c:
             seen.add(url)
             try:
                 b = fetch_pr(url)
-            except Exception as e:
+            except Exception:
                 continue
             if b.ask_source != "issue" or len(b.ask) < 120 or not (2 <= len(b.hunks) <= 30):
                 continue
